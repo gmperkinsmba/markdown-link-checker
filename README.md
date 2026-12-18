@@ -14,7 +14,7 @@ python build_desktop.py
 python install_desktop.py
 ```
 
-The bundle is ad-hoc signed; it is not Developer ID signed or notarized. To uninstall, quit the app and remove `~/Applications/Markdown Link Checker.app`. Build output stays in `dist/`.
+The bundle is ad-hoc signed by default; it is not Developer ID signed or notarized. To uninstall, quit the app and remove `~/Applications/Markdown Link Checker.app`. Build output stays in `dist/`.
 
 ## Use it
 
@@ -42,3 +42,7 @@ python3 -m unittest discover -s tests -v
 ## Rules and data
 
 The scanner checks relative file targets, GitHub-style Markdown heading fragments, and tracked paths matching default patterns for `.env`, secret, credential, private, or export names. A match is for review; the name alone does not prove sensitive content. Wiki links, frontmatter, templates, plugin rules, and tracking in non-Git folders may be unknown. Symlinks, outside-root links, and files over 1 MB are not opened. Each scan is read-only.
+
+## Keep macOS permissions across local builds
+
+To reuse a signing identity, save its 40-character certificate SHA-1 fingerprint in `~/.config/macos-app-signing/io.github.gmperkinsmba.knowledge-health`. Use a code-signing identity in your Mac keychain. Keep the private key in Keychain. Run the usual build command. The first change of identity can require new privacy approvals. If the configured signature fails verification, the build stops.

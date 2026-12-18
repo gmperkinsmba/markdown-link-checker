@@ -8,3 +8,7 @@
 - Git tracking checks are unknown when the selected root is not a Git repository.
 - Default privacy rules match tracked paths whose names suggest secrets, credentials, private material, exports, or environment files.
 - Wiki links, frontmatter, templates, and plugin conventions remain unknown until configured.
+
+## Local signing
+
+The optional per-app certificate fingerprint selects the same Keychain identity on each Mac build. The bundle identifier stays fixed. Signing failures stop the build.
